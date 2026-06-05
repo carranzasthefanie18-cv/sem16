@@ -1,0 +1,41 @@
+<!-- public/admin.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Portal</title>
+    <style>
+        /* Estilos oscuros tipo "Admin Portal" */
+        body { background: #0f172a; color: #cbd5e1; font-family: sans-serif; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: #1e293b; padding: 20px; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border-bottom: 1px solid #334155; text-align: left; }
+        button { background: #8b5cf6; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Portal - Reportes</h1>
+        <button onclick="cargarReportes()">Actualizar Datos</button>
+        <table>
+            <thead>
+                <tr><th>Nombre</th><th>Fecha / Hora</th><th>Acción</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="tablaBody"></tbody>
+        </table>
+    </div>
+
+    <script>
+        async function cargarReportes() {
+            const res = await fetch('/api/reportes');
+            const data = await res.json();
+            const tbody = document.getElementById('tablaBody');
+            tbody.innerHTML = '';
+            data.forEach(r => {
+                tbody.innerHTML += `<tr><td>${r.nombre}</td><td>${r.fecha}</td><td>${r.accion}</td><td>${r.estado}</td></tr>`;
+            });
+        }
+        cargarReportes();
+    </script>
+</body>
+</html>
